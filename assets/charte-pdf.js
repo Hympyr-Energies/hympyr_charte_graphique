@@ -9,7 +9,7 @@
 (function () {
   const FONT_BASE = 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/';
   const SITE = 'https://www.hympyr.fr';
-  const TOOL = 'https://quentindebrie-code.github.io/hympyr_charte_graphique/';
+  const TOOL = 'https://hympyr-energies.github.io/hympyr_charte_graphique/';
   const PT = 0.3528; /* mm per point */
   const TW = 297, TH = 210, M = 15;
   const WEIGHTS = { 300: ['Light', 'l'], 400: ['Regular', 'r'], 500: ['Medium', 'm'], 600: ['SemiBold', 'sb'], 700: ['Bold', 'b'], 800: ['ExtraBold', 'xb'] };
