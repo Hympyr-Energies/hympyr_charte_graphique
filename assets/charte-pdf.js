@@ -224,6 +224,11 @@
       function cardBlock(b) {
         const p = b.pad != null ? b.pad : 6;
         if (!fresh && y + p * 2 + 12 > CB.b) nextCol();
+        if (b.keep && !fresh) { /* carte courte : jamais coupée, elle passe entière à la colonne suivante */
+          const c = col(), its = b.items.filter(Boolean);
+          const h = p * 2 + its.reduce((t, it) => { const m = it.mark !== undefined ? 8 : 0; return t + wrapM(it.text, c.w - 2 * p - m - (it.indent || 0), it.size || 10.5, it.w || 400).length * lineH(it.size || 10.5, it.lh || 1.4) + (it.gap != null ? it.gap : 3.5); }, 0) - (its.length ? (its[its.length - 1].gap != null ? its[its.length - 1].gap : 3.5) : 0);
+          if (y + h > CB.b && h <= CB.b - topOf(pi)) nextCol();
+        }
         cardCtx = { bg: b.bg || WHITE, pad: p, title: b.title || '', s: { pi, ci, y } }; y += p; fresh = true;
         let lastGap = 0; b.items.filter(Boolean).forEach(it => { para(it); lastGap = it.gap != null ? it.gap : 3.5; });
         y -= lastGap; closeSeg(); cardCtx = null; y += p + (b.gap != null ? b.gap : 6); fresh = false;
@@ -412,6 +417,23 @@
         c.w ? { t: 'p', text: 'Vigilance : ' + c.w, size: 8.5, c: '#A3341F', lh: 1.4 } : null] })),
         { cols: 2, title: 'Des structures éprouvées pour convaincre', lab: 'Copywriting' });
     }
+    function premiumPages() {
+      const P = typeof PREMIUM !== 'undefined' ? PREMIUM : null; if (!P) return;
+      const ST = { oui: 'Autorisé', limite: 'Encadré', non: 'Interdit' };
+      story([{ t: 'p', text: P.intro, size: 11, gap: 5 }, ...P.levels.map((l, i) => ({ t: 'card', keep: true, title: l.n, items: [{ t: 'p', text: `NIVEAU ${i + 1} · ${l.w.toUpperCase()}`, size: 6.5, w: 600, c: label, cs: 0.3, gap: 1.5 }, H_(l.n, { size: 11.5 }), { t: 'p', text: l.d, size: 9.5, lh: 1.45 }] }))],
+        { cols: 2, title: 'Un seul moment fort par page', lab: 'Haut de gamme' });
+      story(P.matrix.map(m => ({ t: 'card', keep: true, title: m[0], items: [H_(m[0], { size: 10.5, gap: 2 }), { t: 'p', text: `Site vitrine · ${ST[m[1]]} : ${m[2]}`, size: 8.8, lh: 1.4, gap: 1.2 }, { t: 'p', text: `Outils internes · ${ST[m[3]]} : ${m[4]}`, size: 8.8, lh: 1.4, c: MUTED }] })),
+        { cols: 3, title: 'Le site sert la marque, l\'outil sert la vitesse', lab: 'Haut de gamme' });
+      story(P.tokens.map(t => P_(`${t[0]} : ${t[1]} · ${t[2]}`, true, { size: 10.5, gap: 4 })), { cols: 2, title: 'Les jetons de la sur-couche complètent le socle', lab: 'Haut de gamme' });
+      story(P.effects.map(e => ({ t: 'card', keep: true, title: e.t, items: [H_(e.t, { size: 11.5, gap: 2 }),
+        { t: 'p', text: 'DÉCLENCHEUR', size: 6.5, w: 600, c: label, cs: 0.3, gap: 1 }, { t: 'p', text: e.trig, size: 8.8, lh: 1.4, gap: 2 },
+        { t: 'p', text: 'MOUVEMENT', size: 6.5, w: 600, c: label, cs: 0.3, gap: 1 }, { t: 'p', text: e.mv, size: 8.8, lh: 1.4, gap: 2 },
+        ...e.yes.map(y => P_(y, true, { size: 8.8, gap: 1.5 })), ...e.no.map(n => P_(n, false, { size: 8.8, gap: 1.5 }))] })),
+        { cols: 2, title: 'Chaque effet a son déclencheur, sa mesure et ses limites', lab: 'Haut de gamme' });
+      story([...P.guards, ...P.media].map(g => ({ t: 'card', keep: true, title: g.t, items: [H_(g.t, { size: 11.5, gap: 2 }), ...g.items.map(x => P_(x, true, { size: 8.8, gap: 1.5 }))] })),
+        { cols: 2, title: 'Garde-fous et production des images', lab: 'Haut de gamme' });
+      story(P.qa.map(q => P_(q, false, { size: 11, gap: 4.5 })), { cols: 2, title: 'Une seule faute suffit à refuser la livraison', lab: 'Haut de gamme' });
+    }
     function quizPages() {
       const Q = (typeof QUIZ !== 'undefined' ? QUIZ : []).slice(0, 10);
       if (!Q.length) return;
@@ -470,6 +492,7 @@
       parts.push(['Espacements', 'Une échelle unique d\'espacements et d\'arrondis : les encarts ne se touchent jamais.', () => spacePages(KEY)]);
     }
     parts.push(['Créations', 'Les règles de conception par type de production : outils, sites, réseaux sociaux, présentations et print.', creaPages]);
+    parts.push(['Haut de gamme', 'La sur-couche de mise en scène du site vitrine : effets autorisés, mesures, garde-fous et production des images.', premiumPages]);
     parts.push(['Règles', 'Règles d\'or, rédaction, contrôle qualité, lois de l\'UX et copywriting.', rulePages]);
     parts.push(['Quiz', 'Dix questions pour valider vos acquis, avec les réponses et le quiz en ligne.', quizPages]);
     const pct0 = 40; TOTAL = parts.length;

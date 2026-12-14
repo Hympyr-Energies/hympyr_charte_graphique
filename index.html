@@ -568,6 +568,34 @@ html[data-theme="dark"] .mk .bl.soft{background:var(--action)}
 .track i{position:absolute;top:6px;left:6px;width:30px;height:30px;border-radius:50%;background:var(--primary)}
 .mo-row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
 .mo-row:last-child{border-bottom:0}
+/* sur-couche haut de gamme */
+.pm-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.pm-levels .tile{padding:18px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pm-levels .tile b{font-size:16px;color:var(--head)}
+.pm-levels .tile small{color:var(--link);font-weight:600;font-size:12px}
+.pm-levels .tile p{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.pm-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.pm-row:last-child{border-bottom:0}
+.pm-row.hd{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:0}
+.pm-row b{color:var(--head);font-weight:600;overflow-wrap:anywhere}
+.pm-cell{display:flex;flex-direction:column;gap:4px;min-width:0;color:var(--muted);overflow-wrap:anywhere}
+.pm-ctx{display:flex;align-items:center;gap:8px;font-size:0}
+.pm-ctx .pill{font-size:11.5px}
+.pill.mid{background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--text)}
+.pm-eff{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pm-eff h3{font-size:17px;overflow-wrap:anywhere}
+.pm-eff .k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--link)}
+.pm-eff p{font-size:13.5px;color:var(--text);overflow-wrap:anywhere}
+.pm-eff .checks li{font-size:13.5px}
+.pm-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.pm-demo .tile{height:84px;padding:14px;font-size:12.5px;color:var(--muted);display:grid;place-items:end start}
+.pm-tilt-zone{display:grid;place-items:center;padding:28px 0;perspective:1000px}
+.pm-tilt{position:relative;width:min(100%,320px);padding:26px;border-radius:var(--r-lg,24px);transform-style:preserve-3d;--x:50%;--y:50%}
+.pm-tilt::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity var(--d-comp) var(--ease);
+  background:radial-gradient(160px circle at var(--x) var(--y),var(--accent),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pm-tilt.on::after{opacity:1}
+@media (max-width:860px){.pm-levels{grid-template-columns:1fr}.pm-row{grid-template-columns:1fr;gap:6px}.pm-row.hd{display:none}.pm-ctx{font-size:12px;font-weight:600;color:var(--head)}.pm-demo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mo-row b{font-size:14px;color:var(--head);display:block}
 .mo-row small{color:var(--muted);font-size:12px}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -674,6 +702,7 @@ html[data-theme="dark"] .mk .bl.soft{background:var(--action)}
 @media (hover:none){.btn::after,.icon-btn::after{display:none}}
 @media (prefers-reduced-motion:reduce){
   .sh,.demo-glass .bl{animation:none}
+  .pm-tilt{transform:none!important}
 }
 </style>
 </head>
@@ -832,6 +861,7 @@ html[data-theme="dark"] .mk .bl.soft{background:var(--action)}
       <div class="subpanel" data-sub="champs" data-st hidden></div>
       <div class="subpanel" data-sub="nav" data-st hidden></div>
       <div class="subpanel" data-sub="mouvement" data-st hidden></div>
+      <div class="subpanel" data-sub="premium" data-st hidden></div>
     </section>
 
     <!-- REGLES -->
@@ -989,7 +1019,7 @@ const TABS=[
 ];
 const SUBS={
   identite:[['couleurs','Couleurs'],['typo','Typographie'],['logo','Logotype'],['espaces','Espacements']],
-  composants:[['verre','Verre dépoli'],['boutons','Boutons'],['champs','Champs'],['nav','Navigation'],['mouvement','Mouvement']],
+  composants:[['verre','Verre dépoli'],['boutons','Boutons'],['champs','Champs'],['nav','Navigation'],['mouvement','Mouvement'],['premium','Haut de gamme']],
   regles:[['or','Règles d\'or'],['ux','Lois UX'],['redaction','Rédaction'],['copy','Copywriting'],['quiz','Quiz']]
 };
 const SECTIONS=[
@@ -1078,7 +1108,8 @@ const CREAS={
       'Un arrière-plan flouté propre à chaque onglet (formes géométriques sur fond uni), décliné en mode clair et sombre, avec transition lente et continue.',
       'Bouton explicite « Envoyer un ticket » dans l\'angle inférieur droit, sur tous les écrans.',
       'Tableaux : en-têtes fixes, lignes de 48 px minimum, tri et filtres animés, passage d\'un tableau à l\'autre en fondu glissé.',
-      'Écran de connexion : carte en verre centrée, logo, deux champs, une seule action.'
+      'Écran de connexion : carte en verre centrée, logo, deux champs, une seule action.',
+      'Seul le socle Mouvement s\'applique : pas de parallaxe, de révélation au défilement ni d\'inclinaison au curseur. Prix, stocks et montants s\'affichent sans animation.'
     ],
     game:'Étapes numérotées (Étape 1, Étape 2), jauge d\'objectif du jour, séries de jours actifs, succès célébrés par une coche animée.',
     specs:[['Grille','12 colonnes · gouttière 24 px'],['Largeur utile','1 240 à 1 360 px'],['Cibles tactiles','44 px minimum'],['Titres d\'écran','28 à 40 px · 700'],['Corps de texte','15 à 16 px · 400'],['Rayon des encarts','24 px · boutons en pilule']]},
@@ -1090,7 +1121,8 @@ const CREAS={
       'Sections en encarts de verre sur fond flouté, une idée par section, rythme vertical constant de 64 px.',
       'Formulaires courts, découpés en étapes de trois à cinq champs, avec progression visible.',
       'Réponse perçue sous 400 ms : chargements progressifs, images optimisées, transitions qui couvrent l\'attente.',
-      'Bouton d\'appel ou de contact accessible au pouce sur mobile.'
+      'Bouton d\'appel ou de contact accessible au pouce sur mobile.',
+      'Mise en scène selon la sur-couche « Haut de gamme » (Composants) : un seul moment signature par page, première vue visible sans attendre une animation.'
     ],
     game:'Simulateur de prix ou d\'économies, quiz d\'éligibilité, jauge de complétion des formulaires, compteurs qui s\'animent à l\'entrée dans l\'écran.',
     specs:[['Grille mobile','4 colonnes · marges 16 à 20 px'],['Grille ordinateur','12 colonnes · 1 200 px'],['Titre principal','32 à 40 px mobile · 48 à 56 px ordinateur'],['Corps de texte','16 px minimum'],['Espacement de section','64 px mobile · 96 px ordinateur'],['Bouton principal','52 px de hauteur']]},
@@ -1184,6 +1216,121 @@ const DEF_IDENT={
   spaceNote:'Aucune valeur hors de cette échelle. Les encarts ne se touchent jamais : 16 px minimum entre deux encarts.',
   spaces:[[4,'Écart icône et texte'],[8,'Intérieur des petits composants'],[12,'Entre éléments d\'une liste'],[16,'Entre encarts, marge mobile'],[24,'Intérieur des encarts, entre groupes'],[32,'Intérieur des grands panneaux'],[48,'Entre sections d\'un écran'],[64,'Rythme vertical des sites']].map(([v,u])=>({v,u})),
   radii:[[12,'Champs, puces'],[16,'Tuiles internes'],[24,'Encarts en verre'],[999,'Boutons en pilule']].map(([v,u])=>({v,u}))
+};
+/* =========================================================
+   SUR-COUCHE HAUT DE GAMME (14/12/2026)
+   Règles de mise en scène au-dessus du socle Mouvement.
+   Site vitrine : la marque s'exprime. Outils internes : sobriété et vitesse.
+   ========================================================= */
+const PREMIUM={
+  intro:'Le haut de gamme ne tient pas au nombre d\'effets. Il tient aux photos originales, à la typographie, à la vitesse et à la précision du mouvement. Le mouvement souligne une intention ; il ne décore jamais.',
+  levels:[
+    {n:'Socle',w:'Partout, déjà en vigueur',d:'Les durées et courbes de l\'onglet Mouvement, le verre dépoli, l\'onde clair / sombre, le fond propre à chaque onglet.'},
+    {n:'Sur-couche',w:'Site vitrine et pages d\'atterrissage',d:'Révélations au défilement, transitions entre pages, réaction au curseur, compteurs animés. Discrètes, répétables, jamais bloquantes.'},
+    {n:'Signature',w:'Un seul moment fort par page',d:'Vidéo d\'ambiance, section épinglée ou morphing d\'une carte vers sa page. Jamais deux sur la même page : c\'est la retenue qui fait le haut de gamme.'}
+  ],
+  /* [effet, statut site, détail site, statut outils, détail outils] ; statut : oui | limite | non */
+  matrix:[
+    ['Révélation au défilement','oui','Titres de section et groupes de cartes','non','Le contenu est visible d\'emblée'],
+    ['Changement de fond entre sections','oui','Fondu de deux calques sur 30 % de hauteur d\'écran','non','Déjà couvert par « Un fond par onglet »'],
+    ['Section épinglée (récit au défilement)','limite','Une par page, 3 étapes, défilement natif','non','Aucune'],
+    ['Transition entre pages','oui','Fondu enchaîné 320 ms et morphing des visuels partagés','limite','Jeton « Changement d\'écran », sans morphing'],
+    ['Parallaxe','limite','Images de décor, ordinateur uniquement, amplitude 6 %','non','Aucune'],
+    ['Réaction au curseur','oui','Inclinaison 4°, halo de contour, magnétisme','limite','Halo et magnétisme des boutons uniquement'],
+    ['Vidéo d\'ambiance','limite','Première vue de l\'accueil et une page d\'atterrissage','non','Aucune'],
+    ['Titre animé mot à mot','limite','Un titre de section par page, sous la première vue','non','Aucun'],
+    ['Compteurs animés','oui','Une fois, à l\'entrée dans l\'écran','non','Prix, stocks et montants affichés immédiatement'],
+    ['Micro-animations de retour','oui','Appui, survol, succès, chargement','oui','160 ms maximum sur les actions fréquentes'],
+    ['Curseur personnalisé','non','Interdit','non','Interdit'],
+    ['Défilement lissé ou détourné','non','Interdit, y compris Lenis et Locomotive','non','Interdit'],
+    ['Écran de chargement animé','non','Interdit','non','Interdit']
+  ],
+  /* [nom, détail, courbe, durée ms] : jouables comme les jetons du socle */
+  tokens:[
+    ['Révélation','600 ms · sortie expo','cubic-bezier(.16,1,.3,1)',600],
+    ['Transition de page','320 ms · sortie douce','cubic-bezier(.22,1,.36,1)',320],
+    ['Morphing partagé','480 ms · sortie douce','cubic-bezier(.22,1,.36,1)',480],
+    ['Volet d\'image','900 ms · sortie expo','cubic-bezier(.16,1,.3,1)',900],
+    ['Retour au repos','600 ms · ressort léger','cubic-bezier(.34,1.35,.64,1)',600],
+    ['Compteur','1 200 ms · sortie expo','cubic-bezier(.16,1,.3,1)',1200]
+  ],
+  effects:[
+    {t:'Révélation au défilement',k:'reveal',
+     trig:'IntersectionObserver, seuil 15 %, rootMargin « 0px 0px -10% 0px ». Une seule fois par élément.',
+     mv:'Opacité de 0 à 1 et translation verticale de 24 px à 0 (16 px sur mobile), 600 ms, courbe Révélation. Groupe : décalage de 60 ms, cinq éléments au plus ; les suivants arrivent avec le cinquième.',
+     yes:['Masquer les éléments par une classe que le script ajoute : sans JavaScript, tout reste visible.','Animer les titres de section et les groupes de cartes, pas chaque paragraphe.'],
+     no:['Animer la première vue : elle s\'affiche dès le premier rendu, sinon le LCP recule.','Rejouer l\'animation quand on remonte la page.','Flou animé, révélation lettre par lettre d\'un texte courant, entrée par le côté (défilement horizontal sur mobile).']},
+    {t:'Transition entre sections',k:'sections',
+     trig:'Progression du défilement en CSS : animation-timeline: view(). Prise en charge par Chrome, Edge, Safari 26 et Firefox 159 et suivants.',
+     mv:'Le fond passe d\'une teinte à l\'autre (sauge vers vert profond) par fondu de deux calques superposés, sur 30 % de la hauteur d\'écran. Les formes floutées dérivent de 40 px au plus. Section épinglée : position sticky, trois étapes, 200 vh au total, visuel changé par fondu de 420 ms.',
+     yes:['Sans animation, la limite entre sections reste nette et lisible.','Le texte de chaque étape épinglée existe dans la page, lisible au clavier et par un lecteur d\'écran.'],
+     no:['Animer background-color sur une grande surface : la page se repeint à chaque image.','Aimanter le défilement (scroll-snap) sur une page de contenu.','Plus d\'une section épinglée par page, ou bloquer le défilement tant qu\'une animation n\'est pas finie.']},
+    {t:'Transition entre pages',k:'pages',
+     trig:'Navigation interne au site, View Transitions entre documents : @view-transition { navigation: auto; }. Chrome et Edge 126+, Safari 18.2+, Firefox 162+ ; ailleurs, navigation classique.',
+     mv:'Fondu enchaîné : sortie 200 ms, entrée 320 ms, courbe Transition de page. Carte vers page détail : photo et titre partagés (view-transition-name unique) qui se transforment en 480 ms.',
+     yes:['En-tête et barre d\'onglets mobile ont leur propre nom de transition : ils restent immobiles.','Préchargement de la page visée au survol ou à l\'appui, pour que la transition ne masque pas une attente.'],
+     no:['Écran de chargement, rideau plein écran ou logo animé avant la page.','Retarder la navigation pour laisser finir une sortie, ou dépasser 500 ms au total.','Glissement latéral façon application : un site n\'a pas de profondeur de navigation.']},
+    {t:'Parallaxe',k:'parallax',
+     trig:'Défilement, en CSS (animation-timeline: view()). Aucun écouteur scroll en JavaScript. Ordinateur uniquement : largeur 1 024 px et plus, (hover: hover).',
+     mv:'Image de décor agrandie à 112 %, translation de -6 % à +6 % de sa hauteur pendant sa traversée de l\'écran. Deux plans au plus : décor et contenu.',
+     yes:['Réserver la parallaxe aux photos de paysage, de dépôt ou de flotte.','Une seule zone de parallaxe visible à la fois.'],
+     no:['Parallaxe sur un texte, un bouton, un formulaire ou un logo.','background-attachment: fixed (repeint permanent, cassé sur iPhone).','Parallaxe sur mobile : gain faible, saccades sur les téléphones d\'entrée de gamme.']},
+    {t:'Réaction au curseur',k:'cursor',
+     trig:'Uniquement si @media (hover: hover) and (pointer: fine). Écouteur pointermove sur l\'élément survolé, jamais sur toute la page ; calcul dans requestAnimationFrame.',
+     mv:'Inclinaison des cartes : 4° au plus, perspective 1 000 px, suivi lissé (interpolation 0,15 par image), retour au repos 600 ms. Halo de contour : dégradé radial de 160 px qui suit le curseur. Magnétisme des boutons : 8 px (socle). Première vue : objets décoratifs décalés de 12 px au plus.',
+     yes:['Tout ce que le survol révèle existe aussi au toucher et au clavier.','L\'effet s\'arrête net si le curseur quitte l\'élément, puis revient au repos en douceur.'],
+     no:['Curseur personnalisé, pastille qui suit la souris, curseur masqué.','Inclinaison d\'un formulaire, d\'un tableau ou d\'un prix.','Un effet de survol qui porte une information indispensable.']},
+    {t:'Photos et vidéos mises en scène',k:'media',
+     trig:'Image ou vidéo déjà chargée et visible à 25 %. Jamais pendant le chargement.',
+     mv:'Photo de première vue : zoom lent de 1 à 1,06 en 12 s, une seule fois, puis immobile. Révélation d\'image : volet qui glisse (transform du cache), 900 ms. Vignette vers plein écran : morphing de 420 ms. Vidéo d\'ambiance : muette, en boucle, playsinline, 8 à 15 s, sans texte incrusté, 1 080p et 4 Mo au plus sur ordinateur, 720p et 1,5 Mo au plus sur mobile.',
+     yes:['Image d\'affiche AVIF de la vidéo : c\'est elle qui compte pour le LCP.','Vidéo mise en pause hors écran, bouton pause toujours visible.','Texte sur photo ou vidéo : dans un encart, au-dessus d\'un voile dégradé fixe.'],
+     no:['Encart en verre au-dessus d\'une vidéo : le flou se recalcule 30 fois par seconde.','Son automatique, vidéo de banque d\'images reconnaissable, vidéo lancée avec « Économiseur de données ».','Personnes, camions ou dépôts générés par IA.']},
+    {t:'Micro-animations',k:'micro',
+     trig:'Une action de l\'utilisateur ou un changement d\'état : appui, survol, succès, chargement au-delà de 400 ms.',
+     mv:'Appui : échelle 0,97, 160 ms. Flèche du bouton d\'action : +3 px au survol, 160 ms. Succès : coche tracée en 400 ms puis halo de 280 ms. Compteur : 1 200 ms, une fois, chiffres tabulaires. Squelette de chargement : reflet de 1 500 ms.',
+     yes:['La valeur finale d\'un compteur est écrite dans le HTML : référencement et lecteurs d\'écran la lisent.','Une action répétée plus de 50 fois par jour se limite au retour d\'appui.'],
+     no:['Animer un prix, un stock ou un montant dans un outil : la valeur exacte s\'affiche immédiatement.','Rebond élastique hors célébration d\'un succès.','Boucle infinie sur un élément de contenu.']}
+  ],
+  guards:[
+    {t:'Accessibilité',items:[
+      'Réduire les animations : parallaxe, inclinaison, magnétisme, zoom lent, section épinglée animée et vidéo automatique désactivés. Révélations remplacées par un fondu de 200 ms, transition de page par un fondu de 150 ms, compteurs affichés à leur valeur finale.',
+      'Tout mouvement automatique de plus de 5 secondes a un bouton pause (WCAG 2.2.2).',
+      'Jamais plus de trois flashs par seconde (WCAG 2.3.1).',
+      'Le focus clavier reste visible pendant et après une transition, jamais caché sous l\'en-tête collé (WCAG 2.4.11).',
+      'Un titre découpé pour l\'animation reste lu en entier : texte complet pour les lecteurs d\'écran, fragments en aria-hidden.']},
+    {t:'Performance',items:[
+      'Seuls transform et opacity s\'animent. Jamais filter, backdrop-filter, clip-path, width, height, top, left, ni background-color d\'une grande surface.',
+      'will-change posé juste avant l\'animation et retiré juste après, jamais dans une règle CSS globale.',
+      'Cibles terrain, 75e centile mobile : LCP 2,0 s, INP 150 ms et CLS 0,05 au plus. Plus strictes que les seuils « bons » de Google (2,5 s, 200 ms, 0,1).',
+      'JavaScript dédié au mouvement : 30 Ko compressés par page au plus. CSS natif et Web Animations d\'abord ; GSAP seulement pour une section épinglée, chargé sur cette page uniquement.',
+      'Recette sur un Android d\'entrée de gamme et avec un processeur ralenti 4 fois : 60 images par seconde au défilement, aucune tâche de plus de 50 ms.',
+      'Trois encarts en verre visibles au plus en même temps sur mobile.']},
+    {t:'Sobriété numérique',items:[
+      'Page d\'accueil mobile hors vidéo : 1,5 Mo au plus. Image de première vue : 200 Ko au plus, en AVIF avec repli WebP, dimensions déclarées.',
+      'Vidéo jamais lancée avec l\'économiseur de données, la réduction des animations ou hors écran. Deux pages avec vidéo au plus sur tout le site.',
+      'Animations en boucle suspendues quand l\'onglet est masqué.',
+      'Référence d\'écoconception : RGESN 2024 (Arcep, Arcom, DINUM).']}
+  ],
+  media:[
+    {t:'Direction artistique',items:[
+      'Photos réelles Hympyr : camions, chauffeurs, dépôts, cuves, palettes de granulés, paysages des sept départements desservis.',
+      'Lumière naturelle du matin ou de fin de journée, couleurs de la marque présentes dans le décor, cadrages larges qui laissent la place d\'un encart.',
+      'Chaque visuel est livré en trois cadrages : 16:9, 4:5 et 9:16 (site, publication, story).']},
+    {t:'Droits et conformité',items:[
+      'Autorisation de droit à l\'image signée pour chaque personne reconnaissable, collaborateurs compris.',
+      'Cession de droits écrite : supports, territoire et durée nommés au devis.',
+      'Drone : télépilote déclaré ; vérifier les restrictions de survol des dépôts et des zones sensibles avant le tournage.',
+      'IA générative : fonds abstraits et retouches oui ; personnes, camions et dépôts non. Une image réaliste générée porte une mention (AI Act, article 50).']}
+  ],
+  qa:[
+    'Une page porte plus d\'un moment signature.',
+    'Le contenu de la première vue n\'apparaît qu\'après une animation.',
+    'Un effet tourne encore quand « réduire les animations » est activé.',
+    'Un effet de survol cache une information introuvable au toucher ou au clavier.',
+    'Une vidéo démarre sans bouton pause, ou continue hors écran.',
+    'Une autre propriété que transform ou opacity s\'anime.',
+    'Dans un outil, un chiffre métier défile avant d\'afficher sa valeur.'
+  ]
 };
 const DEF_LOGOS={energies:[{n:'Sur fond clair',fond:'clair',url:'assets/hympyr-energies-fonce.svg'},{n:'Sur fond sombre',fond:'sombre',url:'assets/hympyr-energies-clair.svg'}]};
 const DEFAULTS={
@@ -1866,6 +2013,60 @@ function renderComp(){
   $$('[data-play]').forEach(b=>b.onclick=()=>{const m=mo[+b.dataset.play];const dot=$(`[data-track="${b.dataset.play}"]`);const w=dot.parentElement.clientWidth-42;
     dot.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],{duration:m[3]*1.6,easing:m[2],fill:'forwards',direction:dot._fw?'reverse':'normal'});dot._fw=!dot._fw});
   const wd=$('#waveDemo'); if(wd) wd.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+  renderPremium();
+}
+/* ---------- Composants : sur-couche haut de gamme ---------- */
+const PM_ST={oui:['Autorisé',''],limite:['Encadré',' mid'],non:['Interdit',' warn']};
+const pmPill=s=>`<span class="pill${PM_ST[s][1]}">${PM_ST[s][0]}</span>`;
+function renderPremium(){
+  const P=PREMIUM, el=$('[data-sub="premium"]'); if(!el) return;
+  el.innerHTML=`
+    <div class="panel glass"><div class="panel-head"><div><span class="label">Sur-couche</span><h2 style="margin-top:6px">Un seul moment fort par page</h2>
+      <p>${esc(P.intro)}</p></div></div>
+      <div class="pm-levels">${P.levels.map((l,i)=>`<div class="tile"><small>Niveau ${i+1} · ${esc(l.w)}</small><b>${esc(l.n)}</b><p>${esc(l.d)}</p></div>`).join('')}</div></div>
+    <div class="panel glass"><span class="label">Arbitrage</span><h2 style="margin:6px 0 8px">Site vitrine ou outil interne</h2>
+      <p class="muted" style="margin-bottom:16px">Sur le site, le mouvement sert la marque. Dans un outil utilisé cent fois par jour, il ralentit : seul le socle s'applique.</p>
+      <div class="pm-row hd"><span>Effet</span><span>Site vitrine</span><span>Outils internes</span></div>
+      ${P.matrix.map(m=>`<div class="pm-row"><b>${esc(m[0])}</b><div class="pm-cell"><span class="pm-ctx">Site vitrine ${pmPill(m[1])}</span><span>${esc(m[2])}</span></div><div class="pm-cell"><span class="pm-ctx">Outils internes ${pmPill(m[3])}</span><span>${esc(m[4])}</span></div></div>`).join('')}</div>
+    <div class="panel glass"><div class="panel-head"><div><span class="label">Jetons de la sur-couche</span><h2 style="margin-top:6px">Durées et courbes du site vitrine</h2>
+      <p>Ils s'ajoutent aux jetons du socle, sans les remplacer. Lancez chacun pour le ressentir.</p></div></div>
+      ${P.tokens.map((m,i)=>`<div class="mo-row"><div><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div><div class="track"><i data-ptrack="${i}"></i></div><button class="icon-btn mag" data-pplay="${i}" aria-label="Lire ${esc(m[0])}">${ic('play')}</button></div>`).join('')}
+    </div>
+    <div class="grid g2">
+      <div class="panel glass"><span class="label">Démonstration</span><h2 style="margin:6px 0 8px">Révélation en cascade</h2>
+        <p class="muted">Quatre éléments, 60 ms d'écart, 24 px de course, 600 ms.</p>
+        <div class="pm-demo" id="pmReveal">${['Titre','Carte 1','Carte 2','Carte 3'].map(t=>`<div class="tile">${t}</div>`).join('')}</div>
+        <button class="btn mag" id="pmRevealBtn">Rejouer</button></div>
+      <div class="panel glass"><span class="label">Démonstration</span><h2 style="margin:6px 0 8px">Inclinaison et halo de contour</h2>
+        <p class="muted">Survolez la carte avec une souris : 4° au plus, halo de 160 px, retour au repos en 600 ms.</p>
+        <div class="pm-tilt-zone"><div class="glass pm-tilt" id="pmTilt"><span class="label">Granulés</span><h3 style="margin-top:8px">Palette de 72 sacs</h3><p class="muted" style="font-size:13.5px;margin-top:6px">Livrée devant chez vous.</p></div></div></div>
+    </div>
+    <div class="grid g2">${P.effects.map(e=>`<div class="panel glass pm-eff"><h3>${esc(e.t)}</h3>
+      <div><div class="k">Déclencheur</div><p>${esc(e.trig)}</p></div>
+      <div><div class="k">Mouvement</div><p>${esc(e.mv)}</p></div>
+      <ul class="checks">${e.yes.map(okLi).join('')}${e.no.map(noLi).join('')}</ul></div>`).join('')}</div>
+    <div class="grid g3">${P.guards.map(g=>`<div class="panel glass"><span class="label">Garde-fous</span><h2 style="margin:6px 0 20px">${esc(g.t)}</h2><ul class="checks">${g.items.map(okLi).join('')}</ul></div>`).join('')}</div>
+    <div class="grid g3">${P.media.map(g=>`<div class="panel glass"><span class="label">Production photo et vidéo</span><h2 style="margin:6px 0 20px">${esc(g.t)}</h2><ul class="checks">${g.items.map(okLi).join('')}</ul></div>`).join('')}
+      <div class="panel glass"><span class="label">Contrôle qualité</span><h2 style="margin:6px 0 20px">Critères d'échec</h2><ul class="checks">${P.qa.map(noLi).join('')}</ul></div></div>`;
+  initInteractive(el);
+  $$('[data-pplay]',el).forEach(b=>b.onclick=()=>{const m=P.tokens[+b.dataset.pplay];const dot=$(`[data-ptrack="${b.dataset.pplay}"]`,el);const w=dot.parentElement.clientWidth-42;
+    dot.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],{duration:m[3]*1.6,easing:m[2],fill:'forwards',direction:dot._fw?'reverse':'normal'});dot._fw=!dot._fw});
+  const rv=$('#pmRevealBtn',el); if(rv) rv.onclick=()=>$$('#pmReveal .tile',el).forEach((t,i)=>t.animate(
+    RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],
+    {duration:RM?200:600,delay:RM?0:i*60,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  pmTilt($('#pmTilt',el));
+}
+/* Inclinaison : souris fine uniquement, suivi lissé dans requestAnimationFrame, retour au repos en ressort léger */
+function pmTilt(c){
+  if(!c||RM||!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const loop=()=>{cx+=(tx-cx)*.15;cy+=(ty-cy)*.15;c.style.transform=`rotateX(${cy.toFixed(2)}deg) rotateY(${cx.toFixed(2)}deg)`;
+    raf=Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01?requestAnimationFrame(loop):0};
+  c.addEventListener('pointerenter',()=>{c.style.transition='none';c.classList.add('on')});
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    tx=(px-.5)*8;ty=(.5-py)*8;c.style.setProperty('--x',px*100+'%');c.style.setProperty('--y',py*100+'%');if(!raf) raf=requestAnimationFrame(loop)});
+  c.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);raf=0;tx=ty=cx=cy=0;c.classList.remove('on');
+    c.style.transition='transform 600ms cubic-bezier(.34,1.35,.64,1)';c.style.transform='none'});
 }
 
 /* =========================================================
@@ -2060,7 +2261,7 @@ async function closePdf(){
   await m.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(12px) scale(.98)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).done;
   ov.hidden=true; ov.getAnimations().forEach(a=>a.cancel()); m.getAnimations().forEach(a=>a.cancel()); $('#pdfBtn').focus({preventScroll:true});
 }
-function loadPdfModule(){return window.CHARTE_PDF?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='assets/charte-pdf.js?v=2';s.onload=ok;s.onerror=()=>ko(new Error('module'));document.head.appendChild(s)})}
+function loadPdfModule(){return window.CHARTE_PDF?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='assets/charte-pdf.js?v=3';s.onload=ok;s.onerror=()=>ko(new Error('module'));document.head.appendChild(s)})}
 async function runPdf(){
   if(pdfBusy) return; pdfBusy=true;
   const go=$('#pdfGo'), st=$('#pdfState'); go.disabled=true; go.textContent='Génération en cours';
